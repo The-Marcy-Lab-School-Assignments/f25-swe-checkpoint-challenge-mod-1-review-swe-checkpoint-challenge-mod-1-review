@@ -42,11 +42,35 @@ console.log(getLetterGrade(65)); // This should print "Your grade is: F"
 
 **Part A:**
 
-Your response...
+A: The reason why it always prints `"Your grade is: undefined"` is that in the **if-statement**, you're not updating the variable `letter`, but instead make a new variable name `letter` within the statement. So when trying to return the variable, it takes the one within its **scope**, whose value is `undefined`. 
 
 **Part B:**
 
-Your response...
+To fix this issue, you simply need to remove **let** from each **condition**.
+
+### Example:
+
+```js
+const getLetterGrade = (score) => {
+  let letter;
+  if (score >= 90) {
+    letter = "A"; // let from each condition
+  } else if (score >= 80) {
+    letter = "B";
+  } else if (score >= 70) {
+    letter = "C";
+  } else {
+    letter = "F";
+  }
+
+  return "Your grade is: " + letter;
+}
+
+console.log(getLetterGrade(95)); // This should print "Your grade is: A"
+console.log(getLetterGrade(82)); // This should print "Your grade is: B"
+console.log(getLetterGrade(74)); // This should print "Your grade is: C"
+console.log(getLetterGrade(65)); // This should print "Your grade is: F"
+```
 
 ---
 
@@ -69,20 +93,20 @@ console.log(originalSettings.volume);
 
 **Part A:**
 
-Your response...
+When `originalSettings.volume` is logged to the console, it will log **75** because since `newSettings` is **equal** to `originalSettings`, the two objects will share the same **property**. 
 
 **Part B:**
 
-Your response...
+To make newSettings a **true copy** of originalSettings, you’ll need to use a **Spread Operator** to make a copy that won’t share the properties.
 
 **Corrected Code:**
 
 ```js
 // Fix this code so newSettings is a true copy
 const originalSettings = { volume: 50, brightness: 80 };
-const newSettings = originalSettings;
+const newSettings = {...originalSettings}; // make a shallow copy
 newSettings.volume = 75;
-console.log(originalSettings.volume);
+console.log(originalSettings.volume); // printed 50
 ```
 
 ---
@@ -110,4 +134,4 @@ Walk through what happens in the first iteration of filter:
 
 ### Response 3
 
-Your response...
+In the `filter()` method product is the **parameter** in the **callback function**, which takes the value of the current element's **iteration** in the array. When the callback condition is met, it’ll **return** an element if the **object key** `inStock` is true, and if that does happen, the returned value will be pushed into an **array** that holds all the elements that passed that condition.
